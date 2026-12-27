@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12/28 京都・東山〜錦市場 散策パンフレット（大津駅発着）</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --paper: #fffdf9;
+      --ink: #24211e;
+      --muted: #665f57;
+      --accent: #b83a2d;
+      --accent-soft: #f7e8e5;
+      --teal: #2b676e;
+      --teal-soft: #e4f0f2;
+      --gold: #c49a45;
+      --gold-soft: #fbf5e6;
+      --border: #e5dccd;
+      --shadow: 0 12px 32px rgba(36, 33, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 48px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184, 58, 45, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(43, 103, 110, 0.08), transparent 38%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    .pamphlet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #222629 0%, #3a2724 55%, #6e2d25 100%);
+      color: #fff;
+      padding: 36px 32px 32px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hero h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      max-width: 680px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.75);
+      display: block;
+    }
+
+    .meta-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 28px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .lead {
+      margin: 0 0 16px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: #faf7f1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Map */
+    .map-box {
+      background: #f3efe6;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .map-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .gmap-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 52%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ede7dc;
+    }
+
+    .gmap-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .gmap-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .gmap-bar a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .gmap-bar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #f5f0e6;
+      color: var(--ink);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #efe8dc;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    /* Photo Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      display: block;
+      background: #efe8dc;
+    }
+
+    .photo-body {
+      padding: 10px 12px 12px;
+    }
+
+    .photo-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .photo-title {
+      margin: 2px 0 4px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .photo-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--teal), var(--accent), var(--gold));
+      border-radius: 2px;
+    }
+
+    .stop {
+      position: relative;
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stop:last-child { margin-bottom: 0; }
+
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 20px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .stop.transit::before {
+      background: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+
+    .stop-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .time-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .stop.transit .time-pill {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .stop-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .stop > p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+    }
+
+    /* Highlights box (NEW) */
+    .highlights-box {
+      background: var(--gold-soft);
+      border: 1px solid #eadab2;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .stop.transit .highlights-box {
+      background: #f0f6f7;
+      border-color: #cfe0e3;
+      border-left-color: var(--teal);
+    }
+
+    .highlights-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8c6a1f;
+      letter-spacing: 0.04em;
+      margin: 0 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stop.transit .highlights-title {
+      color: var(--teal);
+    }
+
+    .highlights-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .highlights-list li {
+      margin-bottom: 3px;
+    }
+
+    .highlights-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlights-list strong {
+      color: var(--ink);
+    }
+
+    .stop-route-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #faf7f1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .route-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .route-link:hover {
+      text-decoration: underline;
+    }
+
+    .stop-map-details {
+      margin-bottom: 12px;
+    }
+
+    .stop-map-details summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .stop-embed {
+      margin-top: 8px;
+      width: 100%;
+      height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ede7dc;
+    }
+
+    .stop-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .stop-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stop-photo {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+
+    .stop-photo img {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      display: block;
+      background: #efe8dc;
+    }
+
+    .stop-photo figcaption {
+      padding: 6px 9px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stop-photo figcaption strong {
+      color: var(--ink);
+      display: block;
+      font-size: 0.84rem;
+    }
+
+    /* Tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .tip-card {
+      background: #faf7f1;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--teal);
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer {
+      background: #f2ece1;
+      padding: 16px 32px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section, .footer { padding-left: 18px; padding-right: 18px; }
+      .gmap-wrap { padding-bottom: 68%; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .pamphlet { box-shadow: none; border: none; border-radius: 0; }
+      .gmap-wrap, .stop-map-details { display: none; }
+      .highlights-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <article class="pamphlet">
+    <header class="hero">
+      <div class="hero-badge">2026年12月28日（月）・平日ダイヤ／バス不使用</div>
+      <h1>大津駅発着！朝の清水寺〜錦市場<br />電車＆徒歩でめぐる王道半日パンフレット</h1>
+      <p>大津駅周辺のコインパーキングに車を停めて、7:30出発。バス混雑を避け、JR・地下鉄東西線・徒歩だけで古都の朝と年末の錦市場を満喫します。</p>
+      <div class="meta-strip">
+        <div class="meta-card">
+          <span class="meta-label">出発・帰着</span>
+          <span class="meta-value">07:30発 → 13:50頃着</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">移動手段</span>
+          <span class="meta-value">JR琵琶湖線・東西線・徒歩</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">徒歩目安</span>
+          <span class="meta-value">約5.1km（体感7〜9km）</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">ハイライト</span>
+          <span class="meta-value">清水寺・八坂塔・鴨川・錦</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Route & Distance Summary -->
+    <section class="section" id="walk-summary-map">
+      <h2 class="section-title">ルートマップ・徒歩距離まとめ＆Googleマップ</h2>
+      <p class="lead">
+        最短ルート合計の徒歩距離は<strong>約5.1km（移動時間目安 約65分）</strong>。清水寺の境内・音羽の滝・産寧坂/二年坂・錦市場アーケード内の往復を含めると、体感は<strong>約7〜9km（1万〜1.3万歩）</strong>になります。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">最短徒歩合計</div>
+          <div class="kpi-value">約 5.1 km</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">徒歩移動目安</div>
+          <div class="kpi-value">約 65 分</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">体感（境内・市場込）</div>
+          <div class="kpi-value">約 7〜9 km</div>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <svg viewBox="0 0 840 270" width="100%" role="img" aria-label="大津駅から山科・東山・清水寺・八坂の塔・鴨川・錦市場・烏丸御池を経て大津駅へ戻るルートマップ">
+          <path d="M 555 25 Q 545 140 530 250" fill="none" stroke="#9ec5cf" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+          <text x="568" y="242" font-size="12" fill="#2b676e" font-weight="bold">鴨川</text>
+          <line x1="780" y1="62" x2="645" y2="62" stroke="#2b676e" stroke-width="5" stroke-dasharray="8 5" />
+          <text x="678" y="46" font-size="12" fill="#2b676e" font-weight="bold">JR琵琶湖線（約5分）</text>
+          <path d="M 645 62 L 645 120 L 420 120" fill="none" stroke="#b83a2d" stroke-width="5" />
+          <text x="462" y="108" font-size="12" fill="#b83a2d" font-weight="bold">地下鉄東西線（約8分）</text>
+          <path d="M 420 120 L 350 212 L 270 185 L 525 162 L 315 148" fill="none" stroke="#c49a45" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 315 148 L 285 95 L 645 62" fill="none" stroke="#2b676e" stroke-width="4" stroke-dasharray="4 4" />
+          <text x="348" y="75" font-size="11" fill="#2b676e">復路：烏丸御池→山科→大津</text>
+
+          <g font-family="sans-serif" text-anchor="middle">
+            <circle cx="780" cy="62" r="14" fill="#24211e" />
+            <text x="780" y="66" fill="#fff" font-size="11" font-weight="bold">発着</text>
+            <text x="780" y="96" fill="#24211e" font-size="13" font-weight="bold">大津駅</text>
+            <text x="780" y="112" fill="#665f57" font-size="11">07:33発 / 13:50頃着</text>
+
+            <circle cx="645" cy="62" r="11" fill="#2b676e" />
+            <text x="645" y="34" fill="#2b676e" font-size="12" font-weight="bold">山科駅（乗換）</text>
+
+            <circle cx="420" cy="120" r="11" fill="#b83a2d" />
+            <text x="420" y="144" fill="#24211e" font-size="12" font-weight="bold">東山駅</text>
+            <text x="420" y="158" fill="#665f57" font-size="10">07:53着</text>
+
+            <circle cx="350" cy="212" r="15" fill="#b83a2d" />
+            <text x="350" y="216" fill="#fff" font-size="11" font-weight="bold">1</text>
+            <text x="350" y="244" fill="#24211e" font-size="13" font-weight="bold">清水寺</text>
+            <text x="350" y="259" fill="#665f57" font-size="10">08:25〜09:30</text>
+
+            <circle cx="270" cy="185" r="13" fill="#c49a45" />
+            <text x="270" y="189" fill="#fff" font-size="11" font-weight="bold">2</text>
+            <text x="210" y="192" fill="#24211e" font-size="12" font-weight="bold">八坂の塔・庚申堂</text>
+
+            <circle cx="525" cy="162" r="13" fill="#c49a45" />
+            <text x="525" y="166" fill="#fff" font-size="11" font-weight="bold">3</text>
+            <text x="576" y="182" fill="#24211e" font-size="12" font-weight="bold">祇園・鴨川</text>
+
+            <circle cx="315" cy="148" r="15" fill="#b83a2d" />
+            <text x="315" y="152" fill="#fff" font-size="11" font-weight="bold">4</text>
+            <text x="315" y="132" fill="#24211e" font-size="13" font-weight="bold">錦市場（昼食）</text>
+
+            <circle cx="285" cy="95" r="10" fill="#2b676e" />
+            <text x="225" y="96" fill="#2b676e" font-size="11" font-weight="bold">烏丸御池駅</text>
+          </g>
+        </svg>
+        <div class="map-caption">
+          <div class="legend">
+            <span><i class="dot" style="background:#2b676e;"></i>JR・地下鉄東西線</span>
+            <span><i class="dot" style="background:#c49a45;"></i>徒歩散策ルート</span>
+            <span><i class="dot" style="background:#b83a2d;"></i>主要スポット</span>
+          </div>
+          <span>※位置関係はパンフレット用の模式図です</span>
+        </div>
+      </div>
+
+      <div class="gmap-wrap">
+        <iframe
+          title="京都・東山〜錦市場 散策ルート Googleマップ"
+          src="https://maps.google.com/maps?saddr=%E6%9D%B1%E5%B1%B1%E9%A7%85&daddr=%E6%B8%85%E6%B0%B4%E5%AF%BA+to:%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94+to:%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B+to:%E9%8C%A6%E5%B8%82%E5%A0%B4+to:%E7%83%8F%E4%B8%B8%E5%BE%A1%E6%B1%A0%E9%A7%85&dirflg=w&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="gmap-bar">
+        <span>※ ブラウザやローカル環境で地図が表示されない場合は右のリンクから開いてください。</span>
+        <a href="https://www.google.com/maps/dir/%E6%9D%B1%E5%B1%B1%E9%A7%85/%E6%B8%85%E6%B0%B4%E5%AF%BA/%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94/%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B/%E9%8C%A6%E5%B8%82%E5%A0%B4/%E7%83%8F%E4%B8%B8%E5%BE%A1%E6%B1%A0%E9%A7%85/data=!3m1!4b1!4m2!4m1!3e2" target="_blank" rel="noopener noreferrer">
+          Googleマップで全徒歩ルートを開く ↗
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>歩く区間</th>
+              <th>距離</th>
+              <th>目安</th>
+              <th>地図</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>東山駅 → 清水寺</td>
+              <td>約 2.0 km</td>
+              <td>約 31 分</td>
+              <td><a href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%A4%A7%E4%BA%95%E7%94%BA%EF%BC%99%EF%BC%98%E2%88%92%EF%BC%91,+%E6%9D%B1%E5%B1%B1%E9%A7%85/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B4%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%92%EF%BC%99%EF%BC%94,+%E6%B8%85%E6%B0%B4%E5%AF%BA/data=!4m14!4m13!1m5!1m1!19sChIJSayBe-gIAWARPztX8M0dF6k!2m2!1d135.77987579999999!2d35.009425799999995!1m5!1m1!19sChIJB_vchdMIAWARujTEUIZlr2I!2m2!1d135.784661!2d34.9946662!3e2" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>清水寺 → 八坂の塔</td>
+              <td>約 0.6 km</td>
+              <td>約 8 分</td>
+              <td><a href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B4%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%92%EF%BC%99%EF%BC%94,+%E6%B8%85%E6%B0%B4%E5%AF%BA/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%85%AB%E5%9D%82%E4%B8%8A%E7%94%BA,+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94/data=!4m14!4m13!1m5!1m1!19sChIJB_vchdMIAWARujTEUIZlr2I!2m2!1d135.784661!2d34.9946662!1m5!1m1!19sChIJuT-OGAIJAWARlxvqGYam7ic!2m2!1d135.7792491!2d34.9985199!3e2" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>八坂の塔 → 四条大橋</td>
+              <td>約 1.3 km</td>
+              <td>約 18 分</td>
+              <td><a href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%85%AB%E5%9D%82%E4%B8%8A%E7%94%BA,+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B/data=!4m14!4m13!1m5!1m1!19sChIJuT-OGAIJAWARlxvqGYam7ic!2m2!1d135.7792491!2d34.9985199!1m5!1m1!19sChIJqVyPcwAJAWARQmJKVMUdtFA!2m2!1d135.7715331!2d35.0038394!3e2" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>四条大橋 → 錦市場</td>
+              <td>約 0.55 km</td>
+              <td>約 8 分</td>
+              <td><a href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E9%8C%A6%E5%B8%82%E5%A0%B4/data=!4m14!4m13!1m5!1m1!19sChIJqVyPcwAJAWARQmJKVMUdtFA!2m2!1d135.7715331!2d35.0038394!1m5!1m1!19sChIJT8uMzZwIAWARnGzsARCjnrY!2m2!1d135.764723!2d35.0050258!3e2" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>錦市場 → 烏丸御池駅</td>
+              <td>約 0.7 km</td>
+              <td>約 10 分</td>
+              <td><a href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E9%8C%A6%E5%B8%82%E5%A0%B4/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E7%83%8F%E4%B8%B8%E5%BE%A1%E6%B1%A0%E9%A7%85/data=!4m14!4m13!1m5!1m1!19sChIJT8uMzZwIAWARnGzsARCjnrY!2m2!1d135.764723!2d35.0050258!1m5!1m1!19sChIJk74ztoUIAWAR8lovY69NYMY!2m2!1d135.7596091!2d35.009992!3e2" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <section class="section">
+      <h2 class="section-title">立ち寄りスポット写真</h2>
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <img src="https://souda-kyoto.jp/blog/ea410e0000006cml-img/03.jpg" alt="清水寺の舞台と京都市街の眺望" />
+          <figcaption class="photo-body">
+            <div class="photo-tag">08:25〜09:30</div>
+            <div class="photo-title">清水寺</div>
+            <p class="photo-desc">朝の澄んだ空気の中、混雑を避けて舞台と音羽の滝を参拝。</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://souda-kyoto.jp/guide/spot/ea410e00000004ue-img/houkanji_r.jpg" alt="石畳の路地奥にそびえる八坂の塔" />
+          <figcaption class="photo-body">
+            <div class="photo-tag">09:30〜10:30</div>
+            <div class="photo-title">八坂の塔（法観寺）</div>
+            <p class="photo-desc">二年坂・八坂庚申堂とあわせて歩く、写真映えの定番エリア。</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://kyoto-design.jp/storage/images/spot_image/single/kd237_spot_image-13316-1714236839-2f46f924396265b4eb5b06ee9f4f7e77.jpg" alt="鴨川にかかる四条大橋周辺の風景" />
+          <figcaption class="photo-body">
+            <div class="photo-tag">10:30〜11:30</div>
+            <div class="photo-title">鴨川・四条大橋</div>
+            <p class="photo-desc">祇園を抜けて川沿いへ。冬の開放感を感じながら中心街へ。</p>
+          </figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://ja.kyoto.travel/resource/tourism/1174-1.jpg" alt="アーケードが続く京都錦市場商店街" />
+          <figcaption class="photo-body">
+            <div class="photo-tag">11:30〜13:00</div>
+            <div class="photo-title">錦市場</div>
+            <p class="photo-desc">年末の買い出しで活気満点。錦天満宮とランチ・軽食を満喫。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section">
+      <h2 class="section-title">タイムスケジュール（電車＆徒歩のみ・区間別みどころ＆マップ）</h2>
+      <div class="timeline">
+        <div class="stop transit">
+          <div class="stop-head">
+            <span class="time-pill">07:30 〜 07:53</span>
+            <h3 class="stop-title">大津駅 → 山科駅 → 東山駅</h3>
+          </div>
+          <p>大津駅周辺のコインパーキングに駐車後、JR琵琶湖線（07:33頃発→山科07:38頃着）で山科へ。地下鉄東西線に乗り換え（07:45頃発→東山07:53頃着）。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ・ポイント</div>
+            <ul class="highlights-list">
+              <li><strong>京都トンネルをひと駅で通過：</strong>大津から山科へはJRでわずか約5分。道路渋滞ゼロで一気に京都側へ入れます。</li>
+              <li><strong>東山駅からの好スタート：</strong>バスを使わないため遅延リスクがなく、東山エリアの静かな朝の空気から散策を開始できます。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>鉄道移動：JR琵琶湖線 → 京都市営地下鉄東西線</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E5%A4%A7%E6%B4%A5%E9%A7%85/%E5%B1%B1%E7%A7%91%E9%A7%85/%E6%9D%B1%E5%B1%B1%E9%A7%85/data=!3m1!4b1!4m2!4m1!3r0" target="_blank" rel="noopener noreferrer">Googleマップで乗換ルートを開く ↗</a>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-head">
+            <span class="time-pill">07:55 〜 08:25</span>
+            <h3 class="stop-title">徒歩で清水寺へ（約2.0km / 約31分目安）</h3>
+          </div>
+          <p>東山駅から南へ。円山公園・八坂神社横・ねねの道〜二年坂〜産寧坂を抜け、朝の静かな坂道を上ります。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ</div>
+            <ul class="highlights-list">
+              <li><strong>八坂神社（西楼門）＆円山公園：</strong>早朝の澄んだ光に映える朱色の楼門と、冬景色で静まり返った境内を通り抜けられます。</li>
+              <li><strong>ねねの道：</strong>御影石の石畳と白壁・土塀が続く風情ある通り。日中のにぎわい前ならではの落ち着いた雰囲気です。</li>
+              <li><strong>二年坂（二寧坂）・産寧坂：</strong>木造町家と石段が織りなす定番の景観。人が少ない朝8時台なら貸切に近い写真も狙えます。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>区間ルート：東山駅 → 八坂神社 → ねねの道 → 二年坂 → 清水寺</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%A4%A7%E4%BA%95%E7%94%BA%EF%BC%99%EF%BC%98%E2%88%92%EF%BC%91,+%E6%9D%B1%E5%B1%B1%E9%A7%85/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B4%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%92%EF%BC%99%EF%BC%94,+%E6%B8%85%E6%B0%B4%E5%AF%BA/data=!4m14!4m13!1m5!1m1!19sChIJSayBe-gIAWARPztX8M0dF6k!2m2!1d135.77987579999999!2d35.009425799999995!1m5!1m1!19sChIJB_vchdMIAWARujTEUIZlr2I!2m2!1d135.784661!2d34.9946662!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>この区間のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="東山駅〜清水寺 ルートマップ"
+                src="https://maps.google.com/maps?saddr=%E6%9D%B1%E5%B1%B1%E9%A7%85&daddr=%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE+to:%E6%B8%85%E6%B0%B4%E5%AF%BA&dirflg=w&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+          <div class="stop-gallery">
+            <figure class="stop-photo">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Yasaka_Shrine_Kyoto_2018.jpg/640px-Yasaka_Shrine_Kyoto_2018.jpg" alt="京都・八坂神社の楼門" />
+              <figcaption><strong>八坂神社</strong>朱色の楼門と境内を朝散歩で通過</figcaption>
+            </figure>
+            <figure class="stop-photo">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Nene_no_Michi_Kyoto.jpg/640px-Nene_no_Michi_Kyoto.jpg" alt="京都・ねねの道の石畳" />
+              <figcaption><strong>ねねの道</strong>石畳と塀が続く落ち着いた通り</figcaption>
+            </figure>
+            <figure class="stop-photo">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sannenzaka_and_Ninenzaka_Kyoto.jpg/640px-Sannenzaka_and_Ninenzaka_Kyoto.jpg" alt="京都・二年坂の石段と町並み" />
+              <figcaption><strong>二年坂（二寧坂）</strong>伝統的な木造建築が並ぶ坂道</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-head">
+            <span class="time-pill">08:25 〜 09:30</span>
+            <h3 class="stop-title">清水寺 参拝</h3>
+          </div>
+          <p>本堂・清水の舞台・音羽の滝をじっくり見学。日中のピーク前に写真撮影もスムーズです。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ</div>
+            <ul class="highlights-list">
+              <li><strong>仁王門・三重塔：</strong>鮮やかな朱塗りの門と塔がお出迎え。京都市街を見渡す高台の開放感も抜群です。</li>
+              <li><strong>清水の舞台（国宝・本堂）：</strong>釘を使わない「懸造り」の圧巻の木組み。奥の院側から舞台全体を望むアングルが定番です。</li>
+              <li><strong>音羽の滝：</strong>3筋の霊水を柄杓でいただく開運スポット。朝の時間帯なら行列も比較的短めです。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>スポット位置：京都市東山区清水1丁目294</span>
+            <a class="route-link" href="https://maps.google.com/?q=%E6%B8%85%E6%B0%B4%E5%AF%BA" target="_blank" rel="noopener noreferrer">Googleマップで場所を見る ↗</a>
+          </div>
+          <div class="stop-gallery">
+            <figure class="stop-photo">
+              <img src="https://souda-kyoto.jp/blog/ea410e0000006cml-img/03.jpg" alt="清水寺の舞台と京都市街の眺望" />
+              <figcaption><strong>清水寺（舞台）</strong>朝の澄んだ空気で境内を参拝</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-head">
+            <span class="time-pill">09:30 〜 10:30</span>
+            <h3 class="stop-title">八坂の塔・八坂庚申堂 散策（約0.6km / 約8分目安）</h3>
+          </div>
+          <p>産寧坂〜二年坂を下り、八坂庚申堂や八坂の塔周辺を巡ります。開店し始めた甘味処で一息つくのも◎。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ</div>
+            <ul class="highlights-list">
+              <li><strong>八坂の塔（法観寺）：</strong>八坂通の石畳の奥に堂々とそびえる五重塔。東山を象徴するフォトスポットです。</li>
+              <li><strong>八坂庚申堂：</strong>カラフルな「くくり猿」が境内に連なり、写真映えする華やかな空間が楽しめます。</li>
+              <li><strong>朝カフェ・和雑貨巡り：</strong>9時〜10時頃にオープンし始める町家カフェや甘味処、京都土産のお店をのぞくのにちょうど良い時間です。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>区間ルート：清水寺 → 八坂の塔（法観寺）</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B4%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%92%EF%BC%99%EF%BC%94,+%E6%B8%85%E6%B0%B4%E5%AF%BA/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%85%AB%E5%9D%82%E4%B8%8A%E7%94%BA,+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94/data=!4m14!4m13!1m5!1m1!19sChIJB_vchdMIAWARujTEUIZlr2I!2m2!1d135.784661!2d34.9946662!1m5!1m1!19sChIJuT-OGAIJAWARlxvqGYam7ic!2m2!1d135.7792491!2d34.9985199!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>この区間のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="清水寺〜八坂の塔 ルートマップ"
+                src="https://maps.google.com/maps?saddr=%E6%B8%85%E6%B0%B4%E5%AF%BA&daddr=%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94&dirflg=w&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+          <div class="stop-gallery">
+            <figure class="stop-photo">
+              <img src="https://souda-kyoto.jp/guide/spot/ea410e00000004ue-img/houkanji_r.jpg" alt="石畳の路地奥にそびえる八坂の塔" />
+              <figcaption><strong>八坂の塔・八坂庚申堂</strong>路地奥にそびえる五重塔</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-head">
+            <span class="time-pill">10:30 〜 11:30</span>
+            <h3 class="stop-title">祇園〜鴨川（四条大橋）を歩いて河原町へ（約1.3km / 約18分目安）</h3>
+          </div>
+          <p>四条通から鴨川を渡り、河原町・烏丸エリアへ。冬空の下の川辺散歩を楽しみます。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ</div>
+            <ul class="highlights-list">
+              <li><strong>祇園・花見小路周辺：</strong>少し寄り道すれば、格子戸や暖簾が連なる京都らしいお茶屋街の風情も味わえます。</li>
+              <li><strong>鴨川・四条大橋からの眺め：</strong>橋の上から北へ望む比叡山や東山連峰の冬景色が爽快。南座の外観も目を引きます。</li>
+              <li><strong>先斗町・木屋町の雰囲気：</strong>橋を渡った先の細い路地に並ぶ飲食店街の昼の顔を感じながら、河原町の中心部へ抜けます。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>区間ルート：八坂の塔 → 四条大橋</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%85%AB%E5%9D%82%E4%B8%8A%E7%94%BA,+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B/data=!4m14!4m13!1m5!1m1!19sChIJuT-OGAIJAWARlxvqGYam7ic!2m2!1d135.7792491!2d34.9985199!1m5!1m1!19sChIJqVyPcwAJAWARQmJKVMUdtFA!2m2!1d135.7715331!2d35.0038394!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>この区間のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="八坂の塔〜四条大橋 ルートマップ"
+                src="https://maps.google.com/maps?saddr=%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94&daddr=%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B&dirflg=w&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+          <div class="stop-gallery">
+            <figure class="stop-photo">
+              <img src="https://kyoto-design.jp/storage/images/spot_image/single/kd237_spot_image-13316-1714236839-2f46f924396265b4eb5b06ee9f4f7e77.jpg" alt="鴨川にかかる四条大橋周辺の風景" />
+              <figcaption><strong>鴨川・四条大橋</strong>祇園から川沿いを渡って河原町へ</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="stop-head">
+            <span class="time-pill">11:30 〜 13:00</span>
+            <h3 class="stop-title">錦市場でランチ・買い物（四条大橋→錦市場 約0.55km）</h3>
+          </div>
+          <p>錦天満宮に立ち寄り、年末のにぎわいあふれる錦市場へ。混雑時は近くの座れる飲食店での昼食もおすすめです。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ</div>
+            <ul class="highlights-list">
+              <li><strong>錦天満宮：</strong>市場の東端に鎮座する学問・商売繁盛の神社。ビルに突き刺さったように見える鳥居も見どころです。</li>
+              <li><strong>年末の「京の台所」の活気：</strong>12/28はお正月食材や京漬物・出汁巻・湯葉・乾物などを買い求める人々で一年で最も活気づく時期です。</li>
+              <li><strong>市場グルメ＆休憩ランチ：</strong>店頭イートインの軽食はもちろん、歩き疲れを感じたら大丸京都店周辺や寺町・新京極でゆっくり座って昼食を取るのも◎。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>区間ルート：四条大橋 → 錦市場</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E9%8C%A6%E5%B8%82%E5%A0%B4/data=!4m14!4m13!1m5!1m1!19sChIJqVyPcwAJAWARQmJKVMUdtFA!2m2!1d135.7715331!2d35.0038394!1m5!1m1!19sChIJT8uMzZwIAWARnGzsARCjnrY!2m2!1d135.764723!2d35.0050258!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>この区間のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="四条大橋〜錦市場 ルートマップ"
+                src="https://maps.google.com/maps?saddr=%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B&daddr=%E9%8C%A6%E5%B8%82%E5%A0%B4&dirflg=w&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+          <div class="stop-gallery">
+            <figure class="stop-photo">
+              <img src="https://ja.kyoto.travel/resource/tourism/1174-1.jpg" alt="アーケードが続く京都錦市場商店街" />
+              <figcaption><strong>錦市場</strong>年末の買い出しと昼食スポット</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stop transit">
+          <div class="stop-head">
+            <span class="time-pill">13:10 〜 13:50頃</span>
+            <h3 class="stop-title">烏丸御池駅 → 山科駅 → 大津駅（錦市場→駅 約0.7km）</h3>
+          </div>
+          <p>錦市場西端から徒歩約10分で地下鉄「烏丸御池駅」へ。東西線で山科駅へ抜け、JR琵琶湖線に乗り換えて大津駅へ帰着。</p>
+          <div class="highlights-box">
+            <div class="highlights-title">◆ この区間のみどころ・ポイント</div>
+            <ul class="highlights-list">
+              <li><strong>烏丸通の街並み：</strong>錦市場を抜けて駅へ向かう途中は、老舗百貨店や近代建築が並ぶ京都のビジネス・ショッピング街を歩きます。</li>
+              <li><strong>スムーズな帰着ルート：</strong>烏丸御池駅は烏丸線・東西線の乗換駅で便数が多く、午後早めのうちに大津駅駐車場へ余裕をもって戻れます。</li>
+            </ul>
+          </div>
+          <div class="stop-route-bar">
+            <span>区間ルート：錦市場 → 烏丸御池駅（〜山科〜大津）</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E9%8C%A6%E5%B8%82%E5%A0%B4/%E6%97%A5%E6%9C%AC,+%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA,+%E7%83%8F%E4%B8%B8%E5%BE%A1%E6%B1%A0%E9%A7%85/data=!4m14!4m13!1m5!1m1!19sChIJT8uMzZwIAWARnGzsARCjnrY!2m2!1d135.764723!2d35.0050258!1m5!1m1!19sChIJk74ztoUIAWAR8lovY69NYMY!2m2!1d135.7596091!2d35.009992!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>この区間のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="錦市場〜烏丸御池駅 ルートマップ"
+                src="https://maps.google.com/maps?saddr=%E9%8C%A6%E5%B8%82%E5%A0%B4&daddr=%E7%83%8F%E4%B8%B8%E5%BE%A1%E6%B1%A0%E9%A7%85&dirflg=w&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips -->
+    <section class="section">
+      <h2 class="section-title">12/28 楽しむためのメモ</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>防寒＆足元対策</h3>
+          <p>朝の清水寺周辺は底冷えします。手袋・マフラー・脱ぎ着できる防寒着と、歩き慣れたスニーカーが必須です。</p>
+        </div>
+        <div class="tip-card">
+          <h3>ICカード＆体力温存</h3>
+          <p>ICカードでタッチ移動すると乗換が快適。東山→清水寺の坂道がきつい場合は、三条京阪等からのタクシーも選択肢に。</p>
+        </div>
+        <div class="tip-card">
+          <h3>年末の錦市場マナー</h3>
+          <p>12/28は買い出し客で大変混み合います。店頭ルールを確認し、立ち止まりや食べ歩きマナーを守って楽しみましょう。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>作成：12/28 大津駅発着 散策ガイド（平日ダイヤ想定・統合版）</span>
+      <span>※最新の時刻・拝観時間・営業状況は出発前にご確認ください。</span>
+    </footer>
+  </article>
+</body>
+</html>
