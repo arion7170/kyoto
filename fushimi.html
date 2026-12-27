@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大津駅発着｜12/28 京都・伏見稲荷〜清水寺〜錦市場 王道さんぽモデルコース</title>
+  <style>
+    :root {
+      --torii-red: #b83a2d;
+      --torii-dark: #7d231a;
+      --torii-light: #f9ebe9;
+      --accent-gold: #c28e50;
+      --gold-soft: #fbf5e6;
+      --teal-dark: #24575c;
+      --teal-soft: #e6f1f2;
+      --bg-cream: #f8f5f0;
+      --paper: #fffdf9;
+      --text-dark: #2a2725;
+      --text-muted: #5f5a55;
+      --card-bg: #ffffff;
+      --border-color: #e4dcd2;
+      --shadow: 0 12px 32px rgba(42, 39, 37, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      padding: 20px 14px 48px;
+    }
+
+    .pamphlet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(135deg, #2b1d1b 0%, #7d231a 55%, #b83a2d 100%);
+      color: #ffffff;
+      padding: 44px 28px 36px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    header p.subtitle {
+      font-size: 0.96rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #f6e3c1;
+    }
+
+    /* Sections */
+    .section {
+      padding: 32px 28px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section:first-of-type {
+      border-top: none;
+    }
+
+    h2.section-title {
+      font-size: 1.28rem;
+      color: var(--torii-red);
+      border-left: 5px solid var(--accent-gold);
+      padding-left: 12px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    h3.area-subtitle {
+      font-size: 1.08rem;
+      color: var(--teal-dark);
+      margin: 24px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--teal-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3.area-subtitle:first-of-type {
+      margin-top: 8px;
+    }
+
+    .lead {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: #faf6f2;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--torii-red);
+      margin-top: 2px;
+    }
+
+    /* Google Map */
+    .gmap-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 52%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--torii-light);
+    }
+
+    .gmap-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .gmap-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .gmap-bar a {
+      color: var(--torii-red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .gmap-bar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Route Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--torii-light);
+      color: var(--torii-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0e9e1;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td a {
+      color: var(--teal-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent-gold), var(--torii-red), var(--teal-dark));
+      border-radius: 2px;
+    }
+
+    .step {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--torii-red);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--torii-red);
+    }
+
+    .step.transit::before {
+      background-color: var(--teal-dark);
+      box-shadow: 0 0 0 2px var(--teal-dark);
+    }
+
+    .step.gourmet::before {
+      background-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px var(--accent-gold);
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .time-badge {
+      background-color: var(--torii-red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .step.transit .time-badge {
+      background-color: var(--teal-dark);
+    }
+
+    .step.gourmet .time-badge {
+      background-color: var(--accent-gold);
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--torii-light);
+      color: var(--torii-red);
+      font-weight: 700;
+    }
+
+    .step.transit .tag {
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .step.gourmet .tag {
+      background-color: var(--gold-soft);
+      color: #8a6029;
+    }
+
+    .step h3 {
+      font-size: 1.08rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .step > p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .sub-note {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background-color: #faf5f3;
+      border-left: 4px solid var(--torii-red);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #4a3a37;
+    }
+
+    .step.transit .sub-note {
+      background-color: var(--teal-soft);
+      border-left-color: var(--teal-dark);
+      color: #214043;
+    }
+
+    .step.gourmet .sub-note {
+      background-color: var(--gold-soft);
+      border-left-color: var(--accent-gold);
+      color: #5c4623;
+    }
+
+    /* Per-stop Map Bar & Embed */
+    .stop-route-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #faf9f5;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .route-link {
+      color: var(--teal-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .route-link:hover {
+      text-decoration: underline;
+    }
+
+    .stop-map-details {
+      margin-bottom: 10px;
+    }
+
+    .stop-map-details summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .stop-embed {
+      margin-top: 8px;
+      width: 100%;
+      height: 220px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--torii-light);
+    }
+
+    .stop-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Gourmet Grid (modeled after cafe-grid in arashiyama.html) */
+    .gourmet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .gourmet-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .gourmet-type {
+      font-size: 0.74rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .gourmet-card h4 {
+      font-size: 1.02rem;
+      color: var(--torii-red);
+      margin-bottom: 8px;
+    }
+
+    .gourmet-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .gourmet-tip {
+      font-size: 0.81rem;
+      background: var(--bg-cream);
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    /* Tips Box */
+    .tips-box {
+      background: #faf6f2;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--torii-red);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .tips-list {
+      list-style: none;
+    }
+
+    .tips-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+    }
+
+    .tips-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .tips-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--torii-red);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: #f1ece5;
+    }
+
+    @media (max-width: 600px) {
+      header, .section, footer { padding-left: 18px; padding-right: 18px; }
+      .gmap-wrap { padding-bottom: 68%; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .pamphlet { box-shadow: none; border: none; border-radius: 0; }
+      .gmap-wrap, .stop-map-details { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="pamphlet">
+    <header>
+      <div class="badge">2026年12月28日（月）・大津駅発着／鉄道＆徒歩のみ</div>
+      <h1>京都・伏見稲荷〜清水寺〜錦市場<br>1日王道さんぽ＆食べ歩きモデルコース</h1>
+      <p class="subtitle">朝8:00にJR大津駅を出発し、年末の道路渋滞を避けながら鉄道と徒歩だけで伏見稲荷大社・東山（産寧坂・二寧坂）・錦市場を一筆書きで巡り、17:00までに大津駅へ戻るプランです。</p>
+      <div class="summary-strip">
+        <div class="summary-item"><strong>08:00 〜 16:40</strong>目標17:00より余裕をもって帰着</div>
+        <div class="summary-item"><strong>JR・京阪・徒歩のみ</strong>バス不使用で渋滞リスクゼロ</div>
+        <div class="summary-item"><strong>ICカード 約3,000円〜</strong>チャージしておくと乗換スムーズ</div>
+      </div>
+    </header>
+
+    <!-- Googleマップ・徒歩ルートまとめ -->
+    <section class="section" id="walk-summary-map">
+      <h2 class="section-title">ルートマップ・移動まとめ＆Googleマップ</h2>
+      <p class="lead">
+        朝の比較的空いているうちに<strong>伏見稲荷大社</strong>を参拝し、京阪電車で北上して<strong>清水寺 → 産寧坂・二寧坂 → 八坂神社 → 錦市場</strong>へ抜ける効率重視のコースです。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">主要スポット数</div>
+          <div class="kpi-value">5 エリア</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">現地徒歩合計（目安）</div>
+          <div class="kpi-value">約 5〜7 km</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">厳選グルメ掲載</div>
+          <div class="kpi-value">計 15 選</div>
+        </div>
+      </div>
+
+      <div class="gmap-wrap">
+        <iframe
+          title="京都・清水寺〜錦市場 散策ルート Googleマップ"
+          src="https://maps.google.com/maps?saddr=%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1%E9%A7%85&daddr=%E6%B8%85%E6%B0%B4%E5%AF%BA+to:%E7%94%A3%E5%AF%A7%E5%9D%82+to:%E4%BA%8C%E5%AF%A7%E5%9D%82+to:%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE+to:%E9%8C%A6%E5%B8%82%E5%A0%B4&dirflg=w&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="gmap-bar">
+        <span>※ ブラウザやローカル環境で地図が表示されない場合は右のリンクから開いてください。</span>
+        <a href="https://www.google.com/maps/dir/%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1%E9%A7%85/%E6%B8%85%E6%B0%B4%E5%AF%BA/%E7%94%A3%E5%AF%A7%E5%9D%82/%E4%BA%8C%E5%AF%A7%E5%9D%82/%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE/%E9%8C%A6%E5%B8%82%E5%A0%B4/data=!4m2!4m1!3e2" target="_blank" rel="noopener noreferrer">
+          Googleマップで東山〜錦市場の徒歩ルートを開く ↗
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>時間帯</th>
+              <th>区間・エリア</th>
+              <th>主な移動手段</th>
+              <th>地図</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>08:00〜08:30</td>
+              <td>大津駅 → 京都駅 → 稲荷駅</td>
+              <td>JR琵琶湖線 → JR奈良線</td>
+              <td><a href="https://www.google.com/maps/dir/%E5%A4%A7%E6%B4%A5%E9%A7%85/%E4%BA%AC%E9%83%BD%E9%A7%85/%E7%A8%B2%E8%8D%B7%E9%A7%85/data=!4m2!4m1!3e3" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>10:15〜10:45</td>
+              <td>伏見稲荷駅 → 清水五条駅 → 清水寺</td>
+              <td>京阪本線（約5分）→ 徒歩（約20〜25分）</td>
+              <td><a href="https://www.google.com/maps/dir/%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E9%A7%85/%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1%E9%A7%85/%E6%B8%85%E6%B0%B4%E5%AF%BA/data=!4m2!4m1!3e3" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>10:45〜12:30</td>
+              <td>清水寺 → 産寧坂・二寧坂 → 八坂神社 → 錦市場</td>
+              <td>徒歩（約25〜30分・散策込み）</td>
+              <td><a href="https://www.google.com/maps/dir/%E6%B8%85%E6%B0%B4%E5%AF%BA/%E7%94%A3%E5%AF%A7%E5%9D%82/%E4%BA%8C%E5%AF%A7%E5%9D%82/%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE/%E9%8C%A6%E5%B8%82%E5%A0%B4/data=!4m2!4m1!3e2" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>14:15〜16:00</td>
+              <td>錦市場 → 東福寺（または京都駅周辺）</td>
+              <td>京阪本線 → JR奈良線（1駅）</td>
+              <td><a href="https://www.google.com/maps/dir/%E9%8C%A6%E5%B8%82%E5%A0%B4/%E7%A5%87%E5%9C%92%E5%9B%9B%E6%9D%A1%E9%A7%85/%E6%9D%B1%E7%A6%8F%E5%AF%BA/data=!4m2!4m1!3e3" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+            <tr>
+              <td>16:15〜16:40</td>
+              <td>京都駅 → 大津駅 帰着</td>
+              <td>JR琵琶湖線（2駅・約10分）</td>
+              <td><a href="https://www.google.com/maps/dir/%E4%BA%AC%E9%83%BD%E9%A7%85/%E5%A4%A7%E6%B4%A5%E9%A7%85/data=!4m2!4m1!3e3" target="_blank" rel="noopener noreferrer">開く</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- タイムスケジュール -->
+    <section class="section">
+      <h2 class="section-title">タイムスケジュール（区間別マップ＆案内）</h2>
+      <div class="timeline">
+
+        <div class="step transit">
+          <div class="step-header">
+            <span class="time-badge">08:00 〜 08:30</span>
+            <span class="tag">移動</span>
+          </div>
+          <h3>JR大津駅 出発 → 京都駅 → JR稲荷駅</h3>
+          <p>大津駅からJR琵琶湖線で京都駅へ（2駅・約10分）。京都駅でJR奈良線（普通・奈良／宇治方面行）に乗り換え、2駅（約5分）の「稲荷駅」で下車します。</p>
+          <div class="sub-note">
+            <strong>乗換ポイント：</strong>稲荷駅の改札を出て目の前が伏見稲荷大社の参道（徒歩約1分）です。
+          </div>
+          <div class="stop-route-bar">
+            <span>鉄道移動：JR琵琶湖線 → JR奈良線</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E5%A4%A7%E6%B4%A5%E9%A7%85/%E4%BA%AC%E9%83%BD%E9%A7%85/%E7%A8%B2%E8%8D%B7%E9%A7%85/data=!4m2!4m1!3e3" target="_blank" rel="noopener noreferrer">Googleマップで乗換ルートを開く ↗</a>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-header">
+            <span class="time-badge">08:30 〜 10:15</span>
+            <span class="tag">参拝・散策</span>
+          </div>
+          <h3>伏見稲荷大社</h3>
+          <p>24時間参拝可能。朝の澄んだ空気の中、朱色の鳥居が連なる「千本鳥居」や奥社奉拝所をゆったり参拝できます。</p>
+          <div class="sub-note">
+            <strong>折り返しの目安：</strong>稲荷山の山頂まで往復すると約2時間かかるため、<strong>四ツ辻（京都市街を一望できる展望スポット）あたりで折り返す</strong>と後の行程に余裕が生まれます。
+          </div>
+          <div class="stop-route-bar">
+            <span>スポット位置：京都市伏見区深草藪之内町68</span>
+            <a class="route-link" href="https://maps.google.com/?q=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener noreferrer">Googleマップで場所を見る ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>伏見稲荷大社周辺のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="伏見稲荷大社 マップ"
+                src="https://maps.google.com/maps?q=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+        </div>
+
+        <div class="step transit">
+          <div class="step-header">
+            <span class="time-badge">10:15 〜 10:45</span>
+            <span class="tag">移動</span>
+          </div>
+          <h3>京阪「伏見稲荷駅」 → 「清水五条駅」 → 清水寺</h3>
+          <p>伏見稲荷大社から徒歩約5分で京阪本線「伏見稲荷駅」へ。出町柳方面行（普通・準急）で「清水五条駅」まで約5分。下車後、五条坂を上って清水寺へ向かいます（徒歩約20〜25分）。</p>
+          <div class="stop-route-bar">
+            <span>区間ルート：伏見稲荷駅 → 清水五条駅 → 清水寺</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1%E9%A7%85/%E6%B8%85%E6%B0%B4%E5%AF%BA/data=!4m2!4m1!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-header">
+            <span class="time-badge">10:45 〜 12:30</span>
+            <span class="tag">参拝・食べ歩き</span>
+          </div>
+          <h3>清水寺 → 産寧坂・二寧坂 → 八坂神社</h3>
+          <p>清水寺（拝観 6:00〜18:00）の本堂の舞台や音羽の滝を見学したら、石畳の参道である産寧坂（三年坂）・二寧坂（二年坂）を下りながら食べ歩きや町並みを満喫します。</p>
+          <div class="sub-note">
+            ねねの道を通って<strong>八坂神社</strong>（24時間参拝可能）の境内を抜け、西楼門から四条大橋を渡って西へ歩けば、約10〜15分で錦市場に到着します。
+          </div>
+          <div class="stop-route-bar">
+            <span>区間ルート：清水寺 → 産寧坂 → 二寧坂 → 八坂神社</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E6%B8%85%E6%B0%B4%E5%AF%BA/%E7%94%A3%E5%AF%A7%E5%9D%82/%E4%BA%8C%E5%AF%A7%E5%9D%82/%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE/data=!4m2!4m1!3e2" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く ↗</a>
+          </div>
+        </div>
+
+        <div class="step gourmet">
+          <div class="step-header">
+            <span class="time-badge">12:30 〜 14:15</span>
+            <span class="tag">ランチ・食べ歩き</span>
+          </div>
+          <h3>錦市場</h3>
+          <p>「京の台所」として年末の買い出し客と観光客で活気づく時間帯。アーケード街なので寒さや天候を気にせず、だし巻き卵・海鮮・お惣菜・豆乳ドーナツなどの食べ歩きをランチ代わりに楽しめます。</p>
+          <div class="stop-route-bar">
+            <span>スポット位置：京都市中京区（錦小路通）</span>
+            <a class="route-link" href="https://maps.google.com/?q=%E9%8C%A6%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer">Googleマップで場所を見る ↗</a>
+          </div>
+          <details class="stop-map-details">
+            <summary>錦市場周辺のGoogleマップ埋め込みを表示</summary>
+            <div class="stop-embed">
+              <iframe
+                title="錦市場 マップ"
+                src="https://maps.google.com/maps?q=%E9%8C%A6%E5%B8%82%E5%A0%B4&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </details>
+        </div>
+
+        <div class="step">
+          <div class="step-header">
+            <span class="time-badge">14:15 〜 16:00</span>
+            <span class="tag">午後オプション</span>
+          </div>
+          <h3>東福寺 参拝（または京都駅周辺で休憩・お土産）</h3>
+          <p><strong>パターンA（東福寺）：</strong>錦市場から徒歩約15分で京阪「祇園四条駅」へ戻り、「東福寺駅」まで移動（約5分）。広大な伽藍と庭園が見どころの東福寺（拝観 9:00〜16:00）を拝観後、隣接するJR東福寺駅からJR奈良線で1駅（約3分）で京都駅へ。</p>
+          <div class="sub-note">
+            <strong>パターンB（早めに京都駅へ）：</strong>歩き疲れていれば、錦市場西端から地下鉄烏丸線「四条駅」（徒歩約5分）→ 2駅（約4分）で京都駅へ出て、駅ビルでお土産購入やカフェ休憩がおすすめです。
+          </div>
+          <div class="stop-route-bar">
+            <span>スポット位置：京都市東山区本町15丁目778</span>
+            <a class="route-link" href="https://maps.google.com/?q=%E6%9D%B1%E7%A6%8F%E5%AF%BA" target="_blank" rel="noopener noreferrer">Googleマップで場所を見る ↗</a>
+          </div>
+        </div>
+
+        <div class="step transit">
+          <div class="step-header">
+            <span class="time-badge">16:15 〜 16:40</span>
+            <span class="tag">帰路・ゴール</span>
+          </div>
+          <h3>JR京都駅 発 → JR大津駅 着</h3>
+          <p>JR琵琶湖線（草津・米原方面行・普通または新快速）で2駅・約10分。目標の17:00より少し早めに大津駅へ到着できるため、コインパーキングの出庫やホテルへの移動も余裕をもって行えます。</p>
+          <div class="stop-route-bar">
+            <span>鉄道移動：JR琵琶湖線</span>
+            <a class="route-link" href="https://www.google.com/maps/dir/%E4%BA%AC%E9%83%BD%E9%A7%85/%E5%A4%A7%E6%B4%A5%E9%A7%85/data=!4m2!4m1!3e3" target="_blank" rel="noopener noreferrer">Googleマップで帰路ルートを開く ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- おすすめグルメ 15選 -->
+    <section class="section" id="gourmet-spots">
+      <h2 class="section-title">エリア別 おすすめグルメ＆食べ歩きスポット15選</h2>
+      <p class="lead">産寧坂（三年坂）・二寧坂（二年坂）・錦市場のそれぞれから、定番＆人気のお店を5件ずつピックアップしました。</p>
+
+      <!-- 産寧坂 -->
+      <h3 class="area-subtitle">① 産寧坂（三年坂）エリア 5選</h3>
+      <div class="gourmet-grid">
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">抹茶スイーツ</div>
+            <h4>MACCHA HOUSE 抹茶館 京都清水産寧坂</h4>
+            <p>京都の老舗「森半」の抹茶を使用した名物「宇治抹茶ティラミス」が人気の甘味処。ヒノキの升で提供される濃厚な味わいです。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>10:00〜18:00</div>
+            <a class="route-link" href="https://maps.google.com/?q=MACCHA+HOUSE+%E6%8A%B9%E8%8C%B6%E9%A4%A8+%E4%BA%AC%E9%83%BD%E6%B8%85%E6%B0%B4%E7%94%A3%E5%AF%A7%E5%9D%82" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">甘味・和軽食</div>
+            <h4>ぎをん為治郎 産寧坂店</h4>
+            <p>八ッ橋の老舗「西尾八ッ橋」が手掛ける甘味処・茶屋。京都らしい空間で和スイーツや軽食をゆったり楽しめます。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>11:00〜15:00</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E3%81%8E%E3%82%92%E3%82%93%E7%82%BA%E6%B2%BB%E9%83%8E+%E7%94%A3%E5%AF%A7%E5%9D%82%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">みたらし団子</div>
+            <h4>梅園 清水店</h4>
+            <p>四角い俵型のみたらし団子で知られる名店。甘辛いたれと香ばしい焼き目が特徴で、散策中の小腹満たしにぴったりです。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>特徴：</strong>定番の和スイーツ</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E6%A2%85%E5%9C%92+%E6%B8%85%E6%B0%B4%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">食べ歩きスイーツ</div>
+            <h4>京ばあむ 清水店</h4>
+            <p>宇治抹茶と豆乳のバームクーヘンを串に刺した食べ歩き用京ばあむが人気。お土産選びとあわせて立ち寄れます。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>特徴：</strong>ワンハンドで手軽に</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E4%BA%AC%E3%81%B0%E3%81%82%E3%82%80+%E6%B8%85%E6%B0%B4%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">お口直し・京漬物</div>
+            <h4>川勝總本家 清水寺参道店</h4>
+            <p>スティック状になった「さわやかレモンきゅうり」など、甘いものが続いた後のお口直しにぴったりのさっぱり系グルメ。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>特徴：</strong>食べ歩き用きゅうり浅漬け</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E5%B7%9D%E5%8B%9D%E7%B8%BD%E6%9C%AC%E5%AE%B6+%E6%B8%85%E6%B0%B4%E5%AF%BA%E5%8F%82%E9%81%93%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 二寧坂 -->
+      <h3 class="area-subtitle">② 二寧坂（二年坂）エリア 5選</h3>
+      <div class="gourmet-grid">
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">手打ち蕎麦・和食</div>
+            <h4>二年坂 釜座 KAMANZA</h4>
+            <p>座敷席を備える古民家風の店内で、よもぎを練りこんだ自家製の手打ち蕎麦や生麩丼・天丼などが味わえます。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>11:00〜15:30（火・金定休）</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E4%BA%8C%E5%B9%B4%E5%9D%82+%E9%87%9C%E5%BA%A7+KAMANZA" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">食べ歩き・和軽食</div>
+            <h4>そうすけ 清水寺店</h4>
+            <p>口コミ評価が非常に高い人気店。清水寺・東山散策の合間に気軽に立ち寄れる、食べ歩きにも便利なスポットです。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>10:00〜18:00</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E3%81%9D%E3%81%86%E3%81%99%E3%81%91+%E6%B8%85%E6%B0%B4%E5%AF%BA%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">甘味・ぜんざい</div>
+            <h4>かさぎ屋</h4>
+            <p>大正3年創業の歴史ある甘味処。二寧坂の風情あふれる町家で、ぜんざいや三色萩乃餅など伝統の甘味を味わえます。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>特徴：</strong>竹久夢二ゆかりの老舗茶屋</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E3%81%8B%E3%81%95%E3%81%8E%E5%B1%8B+%E4%BA%8C%E5%B9%B4%E5%9D%82" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">京町家カフェ</div>
+            <h4>スターバックス コーヒー 京都二寧坂ヤサカ茶屋店</h4>
+            <p>築100年を超える伝統的な日本家屋を活かした店舗。畳の座敷席でくつろぎながら、一味違う京都らしい空間を体験できます。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>特徴：</strong>暖簾が目印の町家スタバ</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E4%BA%AC%E9%83%BD%E4%BA%8C%E5%AF%A7%E5%9D%82%E3%83%A4%E3%82%B5%E3%82%AB%E8%8C%B6%E5%B1%8B%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">おだんご・和菓子</div>
+            <h4>阿古屋茶屋（あこやちゃや）</h4>
+            <p>二寧坂の近くにあるお茶漬けバイキングが有名なお店。季節の京漬物を少しずつ味わいたいランチタイムにも人気です。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>特徴：</strong>京漬物バイキング</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E9%98%BF%E5%8F%A4%E5%B1%8B%E8%8C%B6%E5%B1%8B" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 錦市場 -->
+      <h3 class="area-subtitle">③ 錦市場エリア 5選</h3>
+      <div class="gourmet-grid">
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">海鮮・イートイン</div>
+            <h4>市場直送海鮮問屋 錦市場本店</h4>
+            <p>市場直送の新鮮な魚介や串焼き・お刺身などをその場で楽しめる海鮮問屋。食べ歩きにもしっかりランチにも対応しています。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>9:00〜20:00</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E5%B8%82%E5%A0%B4%E7%9B%B4%E9%80%81%E6%B5%B7%E9%AE%AE%E5%95%8F%E5%B1%8B+%E9%8C%A6%E5%B8%82%E5%A0%B4%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">海鮮丼・手巻き</div>
+            <h4>丼と手巻き 玄海 錦市場店</h4>
+            <p>新鮮な海の幸を使った丼や手巻き寿司を味わえる人気店。歩き疲れたときに座ってしっかり昼食を取りたい方におすすめです。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>11:00〜15:00 / 17:00〜21:00</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E4%B8%BC%E3%81%A8%E6%89%8B%E5%B7%BB%E3%81%8D+%E7%8E%84%E6%B5%B7+%E9%8C%A6%E5%B8%82%E5%A0%B4%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">魚介・炉端</div>
+            <h4>漁港直送漁師小屋 錦市場店</h4>
+            <p>漁港直送の牡蠣や帆立などの海鮮焼きを気軽に楽しめるお店。活気ある錦市場の雰囲気を満喫しながら味わえます。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>営業目安：</strong>月〜土 9:00〜21:00 / 日 9:00〜20:00</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E6%BC%81%E6%B8%AF%E7%9B%B4%E9%80%81%E6%BC%81%E5%B8%AB%E5%B0%8F%E5%B1%8B+%E9%8C%A6%E5%B8%82%E5%A0%B4%E5%BA%97" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">お惣菜・だし巻き卵</div>
+            <h4>錦平野</h4>
+            <p>京のお惣菜屋さん。ふわふわの「だし巻き卵」や揚げたてのロングサイズ「えび天串」は、錦市場の食べ歩きの大定番です。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>名物：</strong>だし巻き卵・えび天串</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E9%8C%A6%E5%B9%B3%E9%87%8E" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+
+        <div class="gourmet-card">
+          <div>
+            <div class="gourmet-type">豆乳スイーツ</div>
+            <h4>こんなもんじゃ</h4>
+            <p>京豆腐の老舗「藤野」が営む人気店。国産大豆100%を使った揚げたて・小ぶりの「豆乳ドーナツ」はやさしい甘さです。</p>
+          </div>
+          <div>
+            <div class="gourmet-tip"><strong>名物：</strong>豆乳ドーナツ・豆乳ソフト</div>
+            <a class="route-link" href="https://maps.google.com/?q=%E3%81%93%E3%82%93%E3%81%AA%E3%82%82%E3%82%93%E3%81%98%E3%82%83+%E9%8C%A6%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer">Googleマップで見る ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 楽しむためのポイント -->
+    <section class="section">
+      <h2 class="section-title">12/28 快適に巡るためのポイント</h2>
+      <div class="tips-box">
+        <ul class="tips-list">
+          <li><strong>ICカードをフル活用：</strong>JR・京阪・地下鉄すべて改札をタッチするだけでシームレスに乗り継げます。あらかじめ3,000円ほどチャージしておくと券売機に並ぶ手間がありません。</li>
+          <li><strong>早朝と山の防寒対策：</strong>8時台の伏見稲荷大社（特に山道）は底冷えします。手袋・マフラーなどしっかり防寒しつつ、歩き慣れたスニーカーでお出かけください。</li>
+          <li><strong>年末の錦市場マナー＆営業時間：</strong>12月28日はお正月の買い出し客と観光客で大変賑わいます。各店の店頭ルール（イートインスペースでの飲食など）を守りつつ、年末年始の休業変更がないか出発前に確認しておくと安心です。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>作成：12/28 大津駅発着 京都モデルコース（伏見稲荷・東山・錦市場）／鉄道＆徒歩のみ</p>
+      <p>※最新の時刻表・拝観時間・各店舗の営業状況は出発前に公式サイトやGoogleマップでご確認ください。</p>
+    </footer>
+  </article>
+</body>
+</html>
